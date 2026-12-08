@@ -12,9 +12,10 @@ OUTPUT = "/output/entry.txt"
 
 
 def main():
-    # The gate requires 1-120 UTF-8 characters, not only whitespace.
-    if not 1 <= len(ENTRY) <= 120 or not ENTRY.strip():
-        raise SystemExit("entry must be 1-120 characters")
+    # The gate requires 1-120 UTF-8 characters, not only whitespace,
+    # and the entry is one line of advice — no embedded newline.
+    if not 1 <= len(ENTRY) <= 120 or not ENTRY.strip() or "\n" in ENTRY:
+        raise SystemExit("entry must be one line of 1-120 characters")
     os.makedirs("/output", exist_ok=True)
     tmp = "/output/.entry.txt.tmp"
     with open(tmp, "w", encoding="utf-8") as f:
